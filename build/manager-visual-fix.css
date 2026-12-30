@@ -1,0 +1,285 @@
+/* ---------- Manager pass: intro envelope, about, book, contact ---------- */
+
+/* Intro: SVG courier (PNG is reference only — never used) */
+.letter-intro__bird {
+  width: clamp(180px, 32vw, 340px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.letter-intro__bird-photo {
+  display: none !important;
+}
+
+/* Kraft sealed envelope (wax reference) */
+.letter-intro__missive {
+  width: min(92vw, 440px);
+}
+
+.letter-intro__parchment {
+  padding: 0;
+  max-width: min(400px, 92vw);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #3a2e22;
+}
+
+.letter-intro__parchment::before {
+  display: none;
+}
+
+.letter-intro__envelope {
+  position: relative;
+  margin: 0 auto 1.1rem;
+  width: min(100%, 360px);
+  aspect-ratio: 1.38 / 1;
+  perspective: 900px;
+}
+
+.letter-intro__envelope-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(255, 255, 255, 0.12), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 80% 90%, rgba(60, 40, 25, 0.15), transparent 50%),
+    linear-gradient(155deg, #c9b08a 0%, #a88862 38%, #8f7050 72%, #b89870 100%);
+  border: 1px solid rgba(70, 48, 28, 0.35);
+  box-shadow:
+    0 28px 50px -22px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 248, 235, 0.35);
+  overflow: hidden;
+}
+
+.letter-intro__envelope-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    118deg,
+    transparent 0 10px,
+    rgba(55, 38, 22, 0.04) 10px 11px
+  );
+  pointer-events: none;
+}
+
+.letter-intro__envelope-flap {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 0;
+  height: 52%;
+  background: linear-gradient(180deg, #dcc9a8 0%, #b89870 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border: 1px solid rgba(70, 48, 28, 0.22);
+  transform-origin: 50% 0%;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.45);
+}
+
+.letter-intro__parchment--open .letter-intro__envelope-flap {
+  transform: rotateX(-168deg);
+  opacity: 0.92;
+}
+
+.letter-intro__twine {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 38%;
+  bottom: 28%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(
+      38deg,
+      transparent 46.5%,
+      rgba(90, 68, 42, 0.85) 47.5%,
+      rgba(120, 92, 58, 0.9) 49%,
+      rgba(90, 68, 42, 0.85) 50.5%,
+      transparent 51.5%
+    ),
+    linear-gradient(
+      -38deg,
+      transparent 46.5%,
+      rgba(90, 68, 42, 0.85) 47.5%,
+      rgba(120, 92, 58, 0.9) 49%,
+      rgba(90, 68, 42, 0.85) 50.5%,
+      transparent 51.5%
+    );
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+.letter-intro__wax {
+  top: 44%;
+}
+
+.letter-intro__wax-disc {
+  background: radial-gradient(
+    circle at 38% 32%,
+    #c44a38 0%,
+    #a63228 40%,
+    #7a1e18 68%,
+    #5a100c 100%
+  );
+}
+
+.letter-intro__wax-ring {
+  font-size: 1rem;
+}
+
+.letter-intro__wax-ring::before {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 200, 180, 0.25) 0%,
+    rgba(120, 30, 20, 0.15) 100%
+  );
+  clip-path: polygon(50% 15%, 68% 38%, 58% 72%, 42% 72%, 32% 38%);
+  opacity: 0.65;
+}
+
+.letter-intro__inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3.5rem, 16%, 4.5rem) clamp(1.25rem, 6%, 1.75rem) clamp(1.5rem, 8%, 2rem);
+}
+
+.letter-intro--seal .letter-intro__inner {
+  opacity: 0.35;
+}
+
+.letter-intro__parchment--open .letter-intro__inner {
+  opacity: 1;
+}
+
+/* About: readable copy, no stray floating tome overlap */
+.about-hall .about-head h2 {
+  text-transform: none;
+  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+}
+
+.about-education-school {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.about-hall .statement {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.about-hall .about-copy > p:not(.statement) {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.flying-volume:nth-child(5),
+.flying-volume:nth-child(6) {
+  display: none;
+}
+
+/* Book: remove fake center spine (PageFlip already has a gutter) */
+.book-stage--novel::after {
+  display: none;
+}
+
+.book-stage--novel .stf__innerShadow,
+.book-stage--novel .stf__hardInnerShadow {
+  opacity: 0.32 !important;
+}
+
+.book-page--visual .book-page__img--framed {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2vw, 18px);
+}
+
+.book-page--visual .book-shot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 100%;
+}
+
+.book-page__mat {
+  flex: 1;
+  min-height: 240px;
+  max-height: none;
+  width: 100%;
+}
+
+.book-page__mat img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Contact: quill beside unfurled scroll, not floating in void */
+.contact-scroll-scene {
+  display: block;
+  max-width: min(1040px, 100%);
+}
+
+.contact-scroll-lane {
+  min-height: clamp(240px, 34vw, 320px);
+}
+
+.contact-scroll-parchment {
+  position: relative;
+  padding-bottom: clamp(52px, 8vw, 72px);
+  padding-right: clamp(48px, 10vw, 100px);
+}
+
+.contact-scroll-parchment .contact-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-scroll-scene .quill-prop {
+  position: absolute;
+  right: clamp(8px, 2vw, 22px);
+  bottom: clamp(-8px, -1vw, 4px);
+  width: clamp(100px, 14vw, 148px);
+  margin: 0;
+  transform: rotate(-18deg);
+  transform-origin: 80% 100%;
+  z-index: 6;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.contact-scroll-scene .quill-prop__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .contact-scroll-scene .quill-prop {
+    width: 88px;
+    right: 4px;
+    bottom: -4px;
+    opacity: 0.92;
+  }
+}

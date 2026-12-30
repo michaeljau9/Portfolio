@@ -1,0 +1,14 @@
+# Dependencies & build output (Netlify installs/builds these on their servers)
+node_modules/
+dist/
+
+# Local QA screenshots and scratch (not needed in repo)
+.qa-tmp/
+
+# Editor / AI tooling in this folder (not part of the site)
+.claude/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
