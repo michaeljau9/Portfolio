@@ -1,7 +1,7 @@
 {
   "name": "portofolio",
   "version": "1.0.0",
-  "description": "Michael Jau portfolio — React + Vite",
+  "description": "Portfolio Michael Jau (Information Systems, BINUS) — React + Vite, tema storybook, deploy Netlify.",
   "scripts": {
     "dev": "vite",
     "prebuild": "python build/append-theme-patches.py",
@@ -9,7 +9,12 @@
     "preview": "vite preview",
     "qa": "node build/supervisor-check.mjs http://localhost:4173/"
   },
-  "keywords": [],
+  "keywords": [
+    "portfolio",
+    "react",
+    "vite",
+    "netlify"
+  ],
   "author": "",
   "license": "ISC",
   "type": "module",
